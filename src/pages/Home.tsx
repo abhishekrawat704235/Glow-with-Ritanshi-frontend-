@@ -93,7 +93,7 @@ export default function Home() {
           <Reveal delay={100} className="order-1 lg:order-2">
             <div className="aspect-[4/5] rounded-sm overflow-hidden shadow-soft">
               <img
-                src="https://picsum.photos/seed/rm-about-preview/900/1100"
+                src="/images/hero/image.png"
                 alt="Ritanshi at work applying bridal makeup"
                 className="w-full h-full object-cover"
                 loading="lazy"
@@ -136,7 +136,7 @@ export default function Home() {
             </div>
           </Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {galleryImages.slice(0, 8).map((img) => (
+            {galleryImages.map((img) => (
               <div key={img.id} className="aspect-[4/5] overflow-hidden rounded-sm group">
                 <img
                   src={img.src}

@@ -54,7 +54,7 @@ export default function VideoModal({ video, onClose }: { video: VideoItem | null
           />
         )}
         {video.platform === 'mp4' && (
-          <video className="w-full h-full" src={video.src} controls autoPlay playsInline>
+          <video className="w-full h-full" src={video.src} controls autoPlay playsInline muted={false}>
             Your browser does not support the video tag.
           </video>
         )}

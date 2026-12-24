@@ -13,20 +13,33 @@ export const videos: VideoItem[] = [
     title: 'Bridal Transformation — Full Glam',
     description: 'A start-to-finish look at a full bridal makeup transformation, from skin prep to final touch-up.',
     platform: 'mp4',
-    src:'/public/videos/1.mp4',
-    thumbnail: '/public/videos/video1thumail.jpeg', // local video file
+    src:'/videos/1.mp4',
+    thumbnail: '/videos/video1thumail.jpeg', // local video file
     category: 'Bridal',
     featured: true,
   },
   {
     id: 'v2',
-    title: 'Engagement Glam — Get Ready With Me',
-    description: 'Soft, romantic engagement-day makeup created for the camera and candlelight.',
-    platform: 'youtube',
-    src: 'dQw4w9WgXcQ',
-    thumbnail: 'https://picsum.photos/seed/rm-vid2/900/600',
-    category: 'Engagement',
+    title: 'Party Glam',
+    description: 'A party makeup look.',
+    platform: 'mp4',
+    src:'/videos/party1.mp4',
+    thumbnail: '/videos/party5.jpg',
+    category: 'Party',
+     featured: false,
   },
+
+   {
+    id: 'v5',
+    title: 'Bridal Transformation — Full Glam',
+    description: 'A start-to-finish look at a full bridal makeup transformation, from skin prep to final touch-up.',
+    platform: 'mp4',
+    src:'/videos/bridal(2)1.mp4',
+    thumbnail: '/videos/bridal(2).png', // local video file
+    category: 'Bridal',
+    featured: true,
+  },
+
   {
     id: 'v3',
     title: 'Airbrush Makeup — Behind the Scenes',

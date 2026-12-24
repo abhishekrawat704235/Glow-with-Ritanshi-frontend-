@@ -20,7 +20,7 @@ export const packages: Package[] = [
       { label: 'One trial session' },
     ],
     price: 45000,
-    image: 'https://picsum.photos/seed/rm-pkg-bridal/900/700',
+    image: 'src="/images/bridal/bridal(2)1.jpg"',
     popular: true,
   },
   {

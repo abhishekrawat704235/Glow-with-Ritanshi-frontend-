@@ -7,8 +7,8 @@ export const siteConfig = {
   brandName: 'Glow with Ritanshi',
   tagline: 'Professional Makeup Artist in Delhi',
   city: 'Delhi',
-  instagramHandle: '@ritanshi_makeovers',
-  instagramUrl: 'https://instagram.com/ritanshi_makeovers',
+  instagramHandle: '@glowwith_ritanshi',
+  instagramUrl: 'https://www.instagram.com/glowwith_ritanshi/',
 
   // Placeholders — replace with real business contact details before launch
   phoneDisplay: '+91 84485 98673',
