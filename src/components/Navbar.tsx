@@ -36,10 +36,10 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || open ? 'bg-ivory/95 backdrop-blur-sm shadow-[0_1px_0_0_rgba(34,26,24,0.08)]' : 'bg-transparent'
+        open ? 'bg-ivory/95 backdrop-blur-sm' : scrolled ? 'bg-ivory/60 backdrop-blur-sm' : 'bg-transparent'
       }`}
     >
-      <div className="container-px flex items-center justify-between h-20 lg:h-24">
+      <div className="container-px flex items-center justify-between h-6 lg:h-10">
         <Link to="/" className="flex flex-col leading-none group" onClick={() => setOpen(false)}>
           <span className="font-display text-xl lg:text-2xl tracking-tight text-ink group-hover:text-wine-500 transition-colors">
             {siteConfig.brandName}
@@ -83,7 +83,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`lg:hidden fixed inset-x-0 top-20 bottom-0 bg-ivory transition-transform duration-300 ease-out overflow-y-auto ${
+        className={`lg:hidden fixed inset-x-0 top-16 bottom-0 bg-ivory transition-transform duration-300 ease-out overflow-y-auto ${
           open ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >
