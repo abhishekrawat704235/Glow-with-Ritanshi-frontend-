@@ -49,7 +49,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm tracking-wide2 text-gold-300 mb-5">CONTACT</h3>
+          <h3 className="text-sm tracking-wide2 text-gold-300 mb-5"><Link to="/contact" className="hover:text-ivory transition-colors">CONTACT</Link></h3>
           <ul className="flex flex-col gap-3 text-sm text-ivory/70">
             <li className="flex items-center gap-2"><Phone size={14} /> {siteConfig.phoneDisplay}</li>
             <li className="flex items-center gap-2"><Mail size={14} /> {siteConfig.email}</li>

@@ -1,23 +1,22 @@
 import { Phone, MessageCircle, Mail, Instagram, MapPin, Clock } from 'lucide-react';
 import { siteConfig, whatsappLink } from '@/utils/siteConfig';
 import SectionHeading from '@/components/SectionHeading';
-import Reveal from '@/components/Reveal';
 
 export default function Contact() {
   const mapQuery = encodeURIComponent(siteConfig.address);
   return (
     <div className="pt-32 sm:pt-40 pb-24">
       <div className="container-px">
-        <Reveal>
+        <div>
           <SectionHeading
             eyebrow="Contact"
             title="Let's talk about your event"
             description="Reach out through any of the channels below, or submit a booking request directly."
           />
-        </Reveal>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-14 mt-14">
-          <Reveal>
+          <div>
             <div className="grid sm:grid-cols-2 gap-5">
               <a href={siteConfig.phoneDial} className="card p-6 flex flex-col gap-3 hover:shadow-soft transition-shadow">
                 <Phone size={20} className="text-wine-500" />
@@ -58,9 +57,9 @@ export default function Contact() {
                 </div>
               </a>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100}>
+          <div>
             <div className="card p-8 flex flex-col gap-6">
               <div className="flex items-start gap-3">
                 <MapPin size={20} className="text-wine-500 mt-0.5" />
@@ -85,7 +84,7 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
       <section className="mt-16" aria-labelledby="locate-heading">
