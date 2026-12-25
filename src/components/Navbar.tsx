@@ -36,6 +36,11 @@ export default function Navbar() {
 
   return (
     <header
+      style={{
+        backgroundImage: "linear-gradient(90deg, rgba(251,247,242,.96), rgba(251,247,242,.89)), url('/images/bridal/bridal(2)1.jpg')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center 35%',
+      }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         open ? 'bg-ivory/95 backdrop-blur-sm' : scrolled ? 'bg-ivory/60 backdrop-blur-sm' : 'bg-transparent'
       }`}

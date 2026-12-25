@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import StudioAssistant from '@/components/StudioAssistant';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function FloatingActions() {
@@ -24,6 +25,7 @@ export default function FloatingActions() {
         >
           <ArrowUp size={18} />
         </button>
+        <StudioAssistant />
         <WhatsAppButton className="shadow-soft px-4 py-3">Chat with us</WhatsAppButton>
       </div>
 

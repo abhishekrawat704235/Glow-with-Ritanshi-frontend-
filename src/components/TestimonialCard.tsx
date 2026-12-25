@@ -4,14 +4,18 @@ import { Testimonial } from '@/types';
 export default function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <div className="card p-7 flex flex-col gap-4 h-full">
-      <div className="flex items-center gap-0.5" aria-label={`Rated ${testimonial.rating} out of 5`}>
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Star
-            key={i}
-            size={14}
-            className={i < testimonial.rating ? 'fill-gold-400 text-gold-400' : 'text-ink/15'}
-          />
-        ))}
+      <div className="flex items-center gap-0.5" role="img" aria-label={`Rated ${testimonial.rating} out of 5`}>
+        {Array.from({ length: 5 }).map((_, i) => {
+          const fill = Math.max(0, Math.min(1, testimonial.rating - i));
+          return (
+            <span key={i} className="relative inline-block">
+              <Star size={14} className="text-ink/15" />
+              <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+                <Star size={14} className="fill-gold-400 text-gold-400 max-w-none" />
+              </span>
+            </span>
+          );
+        })}
       </div>
       <p className="text-sm text-ink/75 leading-relaxed italic">{testimonial.review}</p>
       <div className="flex items-center gap-3 mt-auto pt-3 border-t border-ink/10">

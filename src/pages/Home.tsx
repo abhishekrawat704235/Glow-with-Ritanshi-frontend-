@@ -18,10 +18,14 @@ import FAQAccordion from '@/components/FAQAccordion';
 import Reveal from '@/components/Reveal';
 import VideoCard from '@/components/VideoCard';
 import VideoModal from '@/components/VideoModal';
+import ImageLightbox from '@/components/ImageLightbox';
 import { useState } from 'react';
 import { VideoItem } from '@/types';
 
+const homeImages = galleryImages.slice(0, 8);
+
 export default function Home() {
+  const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [playingVideo, setPlayingVideo] = useState<VideoItem | null>(null);
   const featuredVideo = videos.find((v) => v.featured) ?? videos[0];
 
@@ -125,15 +129,17 @@ export default function Home() {
             </div>
           </Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            {galleryImages.map((img) => (
-              <div key={img.id} className="aspect-[4/5] overflow-hidden rounded-sm group">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+            {homeImages.map((img, index) => (
+              <button
+                type="button"
+                key={img.id}
+                onClick={() => setPhotoIndex(index)}
+                aria-label={`Enlarge ${img.alt}`}
+                className="aspect-[4/5] overflow-hidden rounded-sm group"
+              >
+                <img src={img.src} alt={img.alt} loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </button>
             ))}
           </div>
         </div>
@@ -225,6 +231,7 @@ export default function Home() {
         </div>
       </section>
 
+      <ImageLightbox images={homeImages} index={photoIndex} onChange={setPhotoIndex} onClose={() => setPhotoIndex(null)} />
       <VideoModal video={playingVideo} onClose={() => setPlayingVideo(null)} />
     </>
   );
