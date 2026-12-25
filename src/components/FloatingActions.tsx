@@ -26,7 +26,7 @@ export default function FloatingActions() {
           <ArrowUp size={18} />
         </button>
         <StudioAssistant />
-        <WhatsAppButton className="shadow-soft px-4 py-3">Chat with us</WhatsAppButton>
+        <WhatsAppButton iconOnly className="shadow-soft" />
       </div>
 
       {/* Mobile fixed bottom CTA */}

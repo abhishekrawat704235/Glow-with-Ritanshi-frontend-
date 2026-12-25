@@ -114,9 +114,9 @@ export default function StudioAssistant() {
           </p>
         </section>
       )}
-      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}
-        className="inline-flex items-center gap-2 rounded-full bg-wine-500 px-4 py-3 text-sm font-bold text-white shadow-soft hover:bg-wine-600">
-        {open ? <X size={19} /> : <Bot size={19} />} {open ? 'Close chat' : 'AI Assistant'}
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? 'Close assistant' : 'Open AI assistant'}
+        className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-wine-500 text-white shadow-soft hover:bg-wine-600">
+        {open ? <X size={21} /> : <Bot size={22} />}
       </button>
     </div>
   );
