@@ -51,10 +51,10 @@ export default function Footer() {
         <div>
           <h3 className="text-sm tracking-wide2 text-gold-300 mb-5"><Link to="/contact" className="hover:text-ivory transition-colors">CONTACT</Link></h3>
           <ul className="flex flex-col gap-3 text-sm text-ivory/70">
-            <li className="flex items-center gap-2"><Phone size={14} /> {siteConfig.phoneDisplay}</li>
-            <li className="flex items-center gap-2"><Mail size={14} /> {siteConfig.email}</li>
-            <li className="flex items-center gap-2"><Instagram size={14} /> {siteConfig.instagramHandle}</li>
-            <li>{siteConfig.address}</li>
+            <li><a href={siteConfig.phoneDial} className="inline-flex items-center gap-2 hover:text-ivory"><Phone size={14} /> {siteConfig.phoneDisplay}</a></li>
+            <li><a href={"mailto:" + siteConfig.email} className="inline-flex items-center gap-2 hover:text-ivory"><Mail size={14} /> {siteConfig.email}</a></li>
+            <li><a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ivory"><Instagram size={14} /> {siteConfig.instagramHandle}</a></li>
+            <li><a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(siteConfig.address)} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">{siteConfig.address}</a></li>
           </ul>
         </div>
 
