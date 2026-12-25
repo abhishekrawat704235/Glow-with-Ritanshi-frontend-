@@ -54,7 +54,7 @@ export default function Footer() {
             <li className="flex items-center gap-2"><Phone size={14} /> {siteConfig.phoneDisplay}</li>
             <li className="flex items-center gap-2"><Mail size={14} /> {siteConfig.email}</li>
             <li className="flex items-center gap-2"><Instagram size={14} /> {siteConfig.instagramHandle}</li>
-            <li>{siteConfig.city}</li>
+            <li>{siteConfig.address}</li>
           </ul>
         </div>
 

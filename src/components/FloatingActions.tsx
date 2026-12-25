@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { MessageCircle, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { whatsappLink } from '@/utils/siteConfig';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
@@ -24,15 +24,7 @@ export default function FloatingActions() {
         >
           <ArrowUp size={18} />
         </button>
-        <a
-          href={whatsappLink('Hi Ritanshi Makeovers, I would like to know more.')}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="w-[52px] h-[52px] rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-soft hover:scale-105 transition-transform duration-300"
-        >
-          <MessageCircle size={24} />
-        </a>
+        <WhatsAppButton className="shadow-soft px-4 py-3">Chat with us</WhatsAppButton>
       </div>
 
       {/* Mobile fixed bottom CTA */}

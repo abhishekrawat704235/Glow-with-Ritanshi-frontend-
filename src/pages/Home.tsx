@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Sparkles, Heart, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { services } from '@/data/services';
 import { packages } from '@/data/packages';
 import { testimonials } from '@/data/testimonials';
@@ -7,6 +7,8 @@ import { galleryImages } from '@/data/gallery';
 import { videos } from '@/data/videos';
 import { faqs } from '@/data/faq';
 import { siteConfig } from '@/utils/siteConfig';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import MakeupRibbon from '@/components/MakeupRibbon';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceCard from '@/components/ServiceCard';
 import PackageCard from '@/components/PackageCard';
@@ -46,10 +48,11 @@ export default function Home() {
               Professional makeup artistry for bridal, engagement, party and special occasions.
             </p>
             <div className="flex flex-wrap items-center gap-4 mt-9">
-              <Link to="/booking" className="btn-primary">
+              <WhatsAppButton className="px-6 py-3">Chat on WhatsApp</WhatsAppButton>
+              <Link to="/booking" className="btn-primary !rounded-full">
                 Book an Appointment
               </Link>
-              <Link to="/portfolio" className="btn-secondary !border-ivory/40 !text-ivory hover:!border-gold-300 hover:!text-gold-300">
+              <Link to="/portfolio" className="btn-secondary !rounded-full !border-ivory/40 !text-ivory hover:!border-gold-300 hover:!text-gold-300">
                 View Portfolio
               </Link>
             </div>
@@ -57,21 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TRUST INDICATORS */}
-      <section className="border-b border-ink/10">
-        <div className="container-px grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-ink/10">
-          {[
-            { icon: Sparkles, label: 'Professional Makeup Artist' },
-            { icon: Heart, label: 'Bridal & Occasion Makeup' },
-            { icon: MapPin, label: siteConfig.city },
-          ].map(({ icon: Icon, label }) => (
-            <div key={label} className="flex items-center gap-3 py-6 sm:justify-center">
-              <Icon size={18} className="text-wine-500" />
-              <span className="text-sm text-ink/70">{label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <MakeupRibbon />
 
       {/* ABOUT PREVIEW */}
       <section className="section-py">

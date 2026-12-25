@@ -4,6 +4,7 @@ import SectionHeading from '@/components/SectionHeading';
 import Reveal from '@/components/Reveal';
 
 export default function Contact() {
+  const mapQuery = encodeURIComponent(siteConfig.address);
   return (
     <div className="pt-32 sm:pt-40 pb-24">
       <div className="container-px">
@@ -65,7 +66,7 @@ export default function Contact() {
                 <MapPin size={20} className="text-wine-500 mt-0.5" />
                 <div>
                   <p className="text-sm text-ink font-medium">Location</p>
-                  <p className="text-sm text-ink/60 mt-1">{siteConfig.city} — exact studio/on-location details shared upon booking confirmation.</p>
+                  <p className="text-sm text-ink/60 mt-1">{siteConfig.address}</p>
                 </div>
               </div>
               <div className="hairline" />
@@ -87,6 +88,27 @@ export default function Contact() {
           </Reveal>
         </div>
       </div>
+      <section className="mt-16" aria-labelledby="locate-heading">
+        <div className="container-px mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2 id="locate-heading" className="font-display text-3xl text-wine-500">Locate us</h2>
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+          >
+            <MapPin size={16} /> Open in Maps
+          </a>
+        </div>
+        <iframe
+          title="Map of GD-115, Pul Pehlad Pur, New Delhi"
+          src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
+          className="block w-full h-72 sm:h-96 border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </section>
     </div>
   );
 }

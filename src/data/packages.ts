@@ -20,7 +20,7 @@ export const packages: Package[] = [
       { label: 'One trial session' },
     ],
     price: 45000,
-    image: 'src="/images/bridal/bridal(2)1.jpg"',
+    image:"/images/packages/bridal(1)1.jpeg",
     popular: true,
   },
   {

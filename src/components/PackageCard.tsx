@@ -11,12 +11,12 @@ export default function PackageCard({ pkg }: { pkg: Package }) {
       }`}
     >
       {pkg.popular && (
-        <div className="absolute top-4 right-4 bg-wine-500 text-ivory text-[11px] tracking-wide px-3 py-1 rounded-full">
+        <div className="absolute z-10 top-4 right-4 bg-wine-500 text-ivory text-[11px] tracking-wide px-3 py-1 rounded-full">
           Most Chosen
         </div>
       )}
-      <div className="aspect-[16/10] overflow-hidden">
-        <img src={pkg.image} alt={`${pkg.name} preview`} loading="lazy" className="w-full h-full object-cover" />
+      <div className="aspect-[16/10] overflow-hidden bg-ivory-deep">
+        <img src={pkg.image} alt={pkg.name + " preview"} loading="lazy" className={pkg.id === 'pkg-bridal' ? 'w-full h-full object-cover object-[center_30%]' : 'w-full h-full object-cover'} />
       </div>
       <div className="p-7 flex flex-col gap-4 flex-1">
         <div>

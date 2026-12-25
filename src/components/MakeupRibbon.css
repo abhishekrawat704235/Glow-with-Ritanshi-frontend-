@@ -1,0 +1,45 @@
+.makeup-ribbon {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: #6b2531;
+  color: #f2e6d2;
+  border-block: 1px solid #9c7a47;
+}
+
+.makeup-ribbon-track,
+.makeup-ribbon-set,
+.makeup-ribbon-item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+.makeup-ribbon-track {
+  width: max-content;
+  will-change: transform;
+}
+
+.makeup-ribbon-item {
+  white-space: nowrap;
+  gap: 1.6rem;
+  padding: 1rem 1.6rem 1rem 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.makeup-ribbon-star {
+  color: #e4cca3;
+  font-size: .8em;
+  font-style: normal;
+}
+
+@media (max-width: 640px) {
+  .makeup-ribbon-item {
+    padding: .8rem 1rem .8rem 0;
+    gap: 1rem;
+    font-size: .875rem;
+  }
+}

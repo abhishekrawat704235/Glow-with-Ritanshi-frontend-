@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { siteConfig } from '@/utils/siteConfig';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -23,7 +24,7 @@ export default function Navbar() {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);       
   }, []);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export default function Navbar() {
         open ? 'bg-ivory/95 backdrop-blur-sm' : scrolled ? 'bg-ivory/60 backdrop-blur-sm' : 'bg-transparent'
       }`}
     >
-      <div className="container-px flex items-center justify-between h-6 lg:h-10">
+      <div className="container-px flex items-center justify-between h-12 lg:h-15">
         <Link to="/" className="flex flex-col leading-none group" onClick={() => setOpen(false)}>
           <span className="font-display text-xl lg:text-2xl tracking-tight text-ink group-hover:text-wine-500 transition-colors">
             {siteConfig.brandName}
@@ -49,7 +50,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-3 xl:gap-6 2xl:gap-8" aria-label="Primary">
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -65,10 +66,9 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
-          <Link to="/booking" className="btn-primary">
-            Book Now
-          </Link>
+        <div className="hidden lg:flex items-center gap-3">
+          <WhatsAppButton className="uppercase tracking-wide !h-10 !min-w-[10.75rem] !py-0">WhatsApp Us</WhatsAppButton>
+          <Link to="/booking" className="btn-primary !rounded-full !h-10 !min-w-[10.75rem] !px-5 !py-0">Book Now</Link>
         </div>
 
         <button
@@ -100,6 +100,7 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <WhatsAppButton className="mt-6 w-full">WhatsApp Us</WhatsAppButton>
           <Link to="/booking" onClick={() => setOpen(false)} className="btn-primary mt-6 w-full">
             Book Now
           </Link>
