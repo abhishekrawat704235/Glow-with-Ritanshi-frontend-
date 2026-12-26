@@ -18,6 +18,7 @@ import FAQAccordion from '@/components/FAQAccordion';
 import Reveal from '@/components/Reveal';
 import VideoCard from '@/components/VideoCard';
 import VideoModal from '@/components/VideoModal';
+import ReelsShowcase from '@/components/ReelsShowcase';
 import ImageLightbox from '@/components/ImageLightbox';
 import { useEffect, useRef, useState } from 'react';
 import { VideoItem } from '@/types';
@@ -163,6 +164,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ReelsShowcase />
 
       {/* FEATURED PORTFOLIO */}
       <section className="section-py">

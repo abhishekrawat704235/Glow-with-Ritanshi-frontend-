@@ -36,7 +36,7 @@ export const packages: Package[] = [
       { label: 'Touch-up kit' },
     ],
     price: 20000,
-    image: 'https://picsum.photos/seed/rm-pkg-engagement/900/700',
+    image: '/images/portfolio/3.jpg',
   },
   {
     id: 'pkg-party',
@@ -50,7 +50,7 @@ export const packages: Package[] = [
       { label: 'Lashes included' },
     ],
     price: 10000,
-    image: 'https://picsum.photos/seed/rm-pkg-party/900/700',
+    image: '/images/packages/party5.jpg',
   },
   {
     id: 'pkg-bridal-reception',

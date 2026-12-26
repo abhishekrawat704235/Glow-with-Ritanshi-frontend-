@@ -89,3 +89,52 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Gold serif styling for the homepage makeup looks only. */
+.reel-luxury-title {
+  font-family: 'Allura', 'Segoe Script', cursive;
+}
+.reel-luxury-heading {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+.reel-gold-text {
+  color: #76502d;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .reel-gold-text {
+    background-image: linear-gradient(165deg, #64401f 8%, #91602e 30%, #aa8048 43%, #70451f 58%, #835829 80%, #593719 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(255, 249, 230, 0.8));
+  }
+}
+.reel-luxury-title {
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.15;
+}
+@media (forced-colors: active) {
+  .reel-gold-text {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+    background: none;
+    filter: none;
+  }
+}
+
+/* Descriptions below the homepage makeup reels. */
+.reel-caption {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #59483f;
+}
+.reel-caption[data-reel="bridal"] { color: #75404a; }
+.reel-caption[data-reel="party"] { color: #70516c; }
+.reel-caption[data-reel="bridal-2"] { color: #79552f; }
+.reel-caption[data-reel="engagement"] { color: #4f6254; }

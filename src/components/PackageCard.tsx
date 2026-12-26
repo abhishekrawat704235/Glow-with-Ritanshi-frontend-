@@ -6,9 +6,7 @@ import { formatPrice } from '@/utils/validation';
 export default function PackageCard({ pkg }: { pkg: Package }) {
   return (
     <div
-      className={`relative flex flex-col h-full rounded-sm overflow-hidden border transition-shadow duration-300 hover:shadow-soft ${
-        pkg.popular ? 'border-wine-500 shadow-card' : 'border-ink/10 bg-white'
-      }`}
+      className={`relative flex flex-col h-full rounded-sm overflow-hidden border transition-shadow duration-300 hover:shadow-soft ${pkg.popular ? 'border-wine-500 shadow-card' : 'border-ink/10 bg-white'}`}
     >
       {pkg.popular && (
         <div className="absolute z-10 top-4 right-4 bg-wine-500 text-ivory text-[11px] tracking-wide px-3 py-1 rounded-full">
@@ -16,7 +14,7 @@ export default function PackageCard({ pkg }: { pkg: Package }) {
         </div>
       )}
       <div className="aspect-[16/10] overflow-hidden bg-ivory-deep">
-        <img src={pkg.image} alt={pkg.name + " preview"} loading="lazy" className={pkg.id === 'pkg-bridal' ? 'w-full h-full object-cover object-[center_30%]' : 'w-full h-full object-cover'} />
+        <img src={pkg.image} alt={pkg.name + " preview"} loading="lazy" className={pkg.id === 'pkg-bridal' ? 'w-full h-full object-cover object-[center_30%]' : pkg.id === 'pkg-party' ? 'w-full h-full object-cover object-[left_44%] scale-[1.45] origin-left' : pkg.id === 'pkg-engagement' ? 'w-full h-full object-cover object-[center_25%]' : 'w-full h-full object-cover'} />
       </div>
       <div className="p-7 flex flex-col gap-4 flex-1">
         <div>
