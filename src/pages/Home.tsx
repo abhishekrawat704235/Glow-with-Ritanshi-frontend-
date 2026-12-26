@@ -19,12 +19,53 @@ import Reveal from '@/components/Reveal';
 import VideoCard from '@/components/VideoCard';
 import VideoModal from '@/components/VideoModal';
 import ImageLightbox from '@/components/ImageLightbox';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { VideoItem } from '@/types';
 
 const homeImages = galleryImages.slice(0, 8);
 
 export default function Home() {
+  const heroVideo = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = heroVideo.current;
+    if (!video) return;
+    let heroVisible = false;
+    let active = true;
+
+    const syncAudio = () => {
+      const soundAllowed = heroVisible && !document.hidden;
+      video.muted = !soundAllowed;
+      if (!soundAllowed) return;
+      video.volume = 1;
+      void video.play().catch(() => {
+        if (!active) return;
+        // Browsers may require a tap before allowing audible playback.
+        video.muted = true;
+        void video.play().catch(() => {});
+      });
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+      syncAudio();
+    }, { threshold: [0, 0.9] });
+    observer.observe(video);
+    const enableSound = () => {
+      if (heroVisible && !document.hidden) syncAudio();
+    };
+    document.addEventListener('visibilitychange', syncAudio);
+    window.addEventListener('pointerdown', enableSound);
+    window.addEventListener('keydown', enableSound);
+    return () => {
+      active = false;
+      video.muted = true;
+      video.pause();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', syncAudio);
+      window.removeEventListener('pointerdown', enableSound);
+      window.removeEventListener('keydown', enableSound);
+    };
+  }, []);
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [playingVideo, setPlayingVideo] = useState<VideoItem | null>(null);
   const featuredVideo = videos.find((v) => v.featured) ?? videos[0];
@@ -33,10 +74,16 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-ink">
-        <img
-          src="https://picsum.photos/seed/rm-hero/1600/2000"
-          alt="Ritanshi Makeovers — professional bridal makeup artistry"
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
+        <video
+          ref={heroVideo}
+          src="/videos/home-hero.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/10" />
 
