@@ -13,7 +13,6 @@ export default function StudioAssistant() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState<'ai' | 'guide' | null>(null);
   const [error, setError] = useState('');
   const history = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -28,31 +27,32 @@ export default function StudioAssistant() {
   const send = async (value: string) => {
     const content = value.trim().slice(0, 2000);
     if (!content || loading) return;
-    const next: Message[] = [...messages, { role: 'user', content }].slice(-11) as Message[];
+    const next: Message[] = [...messages, { role: 'user', content }];
     setMessages(next);
     setDraft('');
     setLoading(true);
     setError('');
     try {
       const base = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
-      const response = await fetch(base + '/assistant', {
+      const response = await fetch(base + '/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: next, language }),
-        signal: AbortSignal.timeout(25000),
+        body: JSON.stringify({ message: content, language }),
+        signal: AbortSignal.timeout(50000),
       });
-      if (!response.ok) throw new Error('Unable to load reply');
-      const result = await response.json() as { reply: string; mode: 'ai' | 'guide' };
-      if (!result.reply) throw new Error('Empty reply');
+      const result = await response.json() as { reply?: string; error?: string };
+      if (response.status === 503) {
+        setError('Assistant setup is incomplete. Please contact us on WhatsApp.');
+        return;
+      }
+      if (!response.ok || !result.reply) throw new Error(result.error || 'Chat unavailable');
       setMessages([...next, { role: 'assistant', content: result.reply }]);
-      setMode(result.mode);
     } catch {
       setError('Assistant is unavailable right now. Please try again or contact us on WhatsApp.');
     } finally {
       setLoading(false);
     }
   };
-
   return (
     <div className="relative">
       {open && (
@@ -110,7 +110,7 @@ export default function StudioAssistant() {
               className="rounded-full bg-wine-500 text-white p-2 disabled:opacity-50"><Send size={18} /></button>
           </form>
           <p className="px-4 pb-3 text-[10px] text-ink/50">
-            {mode === 'guide' ? 'Studio guide mode. ' : ''}Messages may be sent to OpenAI for replies.
+            Messages are sent to IFM for replies.
           </p>
         </section>
       )}
