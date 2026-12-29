@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { homeReels, HomeReel } from '@/data/reels';
 
-// Keep the homepage feature visible until 5:16 PM IST on 27 December.
-const REELS_END = Date.parse('2026-12-27T11:46:00Z');
-
 function ReelCard({
   reel, activeId, onPlay, onStop,
 }: {
@@ -90,19 +87,7 @@ function ReelCard({
 }
 
 export default function ReelsShowcase() {
-  const [visible, setVisible] = useState(() => Date.now() < REELS_END);
   const [activeId, setActiveId] = useState<string | null>(null);
-  useEffect(() => {
-    const remaining = REELS_END - Date.now();
-    if (remaining <= 0) {
-      setVisible(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setVisible(false), remaining);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!visible) return null;
   return (
     <section className="section-py border-y border-ink/10 bg-ivory" aria-labelledby="reels-title">
       <div className="container-px">
