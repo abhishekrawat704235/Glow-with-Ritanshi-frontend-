@@ -20,7 +20,7 @@ export default function TestimonialCard({ testimonial }: { testimonial: Testimon
       <p className="text-sm text-ink/75 leading-relaxed italic">{testimonial.review}</p>
       <div className="flex items-center gap-3 mt-auto pt-3 border-t border-ink/10">
         {testimonial.photo ? (
-          <img src={testimonial.photo} alt={testimonial.name} className="w-10 h-10 rounded-full object-cover" />
+          <img src={testimonial.photo} alt="" className="w-12 h-12 shrink-0 rounded-full border border-gold-300/50 object-cover object-[center_30%]" />
         ) : (
           <div className="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-wine-500">
             <UserRound size={18} />
@@ -28,9 +28,9 @@ export default function TestimonialCard({ testimonial }: { testimonial: Testimon
         )}
         <div>
           <p className="text-sm text-ink font-medium">{testimonial.name}</p>
-          <div className="flex items-center gap-2 text-[11px] text-ink/45">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink/60">
             {testimonial.eventType && <span>{testimonial.eventType}</span>}
-            {testimonial.isDemo && <span className="text-gold-600">· Demo review</span>}
+            {testimonial.isDemo && <span className="text-gold-600">· Sample review · Illustrative photo</span>}
           </div>
         </div>
       </div>
