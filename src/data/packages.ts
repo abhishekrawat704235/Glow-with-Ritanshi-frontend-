@@ -36,7 +36,7 @@ export const packages: Package[] = [
       { label: 'Touch-up kit' },
     ],
     price: 20000,
-    image: '/images/portfolio/3.jpg',
+    image: '/images/packages/party(1)1.jpeg',
   },
   {
     id: 'pkg-party',

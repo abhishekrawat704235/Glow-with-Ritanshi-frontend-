@@ -1,9 +1,8 @@
-import { Phone, MessageCircle, Mail, Instagram, MapPin, Clock } from 'lucide-react';
+import { Phone, MessageCircle, Mail, Instagram, Clock } from 'lucide-react';
 import { siteConfig, whatsappLink } from '@/utils/siteConfig';
 import SectionHeading from '@/components/SectionHeading';
 
 export default function Contact() {
-  const mapQuery = encodeURIComponent(siteConfig.address);
   return (
     <div className="pt-32 sm:pt-40 pb-24">
       <div className="container-px">
@@ -62,14 +61,6 @@ export default function Contact() {
           <div>
             <div className="card p-8 flex flex-col gap-6">
               <div className="flex items-start gap-3">
-                <MapPin size={20} className="text-wine-500 mt-0.5" />
-                <div>
-                  <p className="text-sm text-ink font-medium">Location</p>
-                  <p className="text-sm text-ink/60 mt-1">{siteConfig.address}</p>
-                </div>
-              </div>
-              <div className="hairline" />
-              <div className="flex items-start gap-3">
                 <Clock size={20} className="text-wine-500 mt-0.5" />
                 <div>
                   <p className="text-sm text-ink font-medium">Business Hours</p>
@@ -87,27 +78,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-      <section className="mt-16" aria-labelledby="locate-heading">
-        <div className="container-px mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 id="locate-heading" className="font-display text-3xl text-wine-500">Locate us</h2>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary"
-          >
-            <MapPin size={16} /> Open in Maps
-          </a>
-        </div>
-        <iframe
-          title="Map of GD-115, Pul Pehlad Pur, New Delhi"
-          src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
-          className="block w-full h-72 sm:h-96 border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
-      </section>
     </div>
   );
 }

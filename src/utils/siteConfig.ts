@@ -7,7 +7,6 @@ export const siteConfig = {
   brandName: 'Glow with Ritanshi',
   tagline: 'Professional Makeup Artist in Delhi',
   city: 'Delhi',
-  address: 'GD-115, Pul Pehlad Pur, New Delhi - 110044',
   instagramHandle: '@glowwith_ritanshi',
   instagramUrl: 'https://www.instagram.com/glowwith_ritanshi/',
 

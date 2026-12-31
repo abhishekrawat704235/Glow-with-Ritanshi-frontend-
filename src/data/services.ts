@@ -26,7 +26,7 @@ export const services: Service[] = [
       'Soft, camera-ready glam for the day you say yes on paper — radiant, romantic and made to photograph beautifully in daylight and flash.',
     duration: '2 – 3 hours',
     startingPrice: 15000,
-    image: '/images/portfolio/3.jpg',
+    image: '/images/bridal/1.jpeg',
     category: 'Engagement',
   },
   {

@@ -54,7 +54,6 @@ export default function Footer() {
             <li><a href={siteConfig.phoneDial} className="inline-flex items-center gap-2 hover:text-ivory"><Phone size={14} /> {siteConfig.phoneDisplay}</a></li>
             <li><a href={"mailto:" + siteConfig.email} className="inline-flex items-center gap-2 hover:text-ivory"><Mail size={14} /> {siteConfig.email}</a></li>
             <li><a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-ivory"><Instagram size={14} /> {siteConfig.instagramHandle}</a></li>
-            <li><a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(siteConfig.address)} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">{siteConfig.address}</a></li>
           </ul>
         </div>
 

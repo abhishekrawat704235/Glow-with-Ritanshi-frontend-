@@ -17,7 +17,7 @@ export default function TestimonialCard({ testimonial }: { testimonial: Testimon
           );
         })}
       </div>
-      <p className="text-sm text-ink/75 leading-relaxed italic">{testimonial.review}</p>
+      <p className="text-base text-ink leading-7">{testimonial.review}</p>
       <div className="flex items-center gap-3 mt-auto pt-3 border-t border-ink/10">
         {testimonial.photo ? (
           <img src={testimonial.photo} alt="" className="w-12 h-12 shrink-0 rounded-full border border-gold-300/50 object-cover object-[center_30%]" />
